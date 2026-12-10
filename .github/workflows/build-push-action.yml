@@ -21,10 +21,14 @@ jobs:
         run: echo "short=${GITHUB_REF##*/}" >> "${GITHUB_ENV}"
       - name: Set tag
         run: echo "tag=${short/master/latest}" >> "${GITHUB_ENV}"
+      - name: Set version tag
+        run: echo "version=13" >> "${GITHUB_ENV}"
       - name: Build and push
         id: docker_build
         uses: docker/build-push-action@v6
         with:
           push: true
-          tags: robertdebock/debian:${{ env.tag }}
+          tags: |
+            robertdebock/debian:${{ env.tag }}
+            robertdebock/debian:${{ env.version }}
           platforms: "linux/amd64,linux/arm64"
